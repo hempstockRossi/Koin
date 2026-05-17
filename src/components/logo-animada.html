@@ -1,0 +1,337 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&display=swap');
+
+  .koin-hero {
+    background: #050E09;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 70px;
+    position: relative;
+    overflow: hidden;
+    min-height: 520px;
+  }
+  .koin-hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,204,138,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -55%);
+    animation: pulse-bg 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .koin-hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(46,204,138,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,204,138,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  @keyframes pulse-bg {
+    0%,100% { opacity:.6; transform:translate(-50%,-55%) scale(1); }
+    50%      { opacity:1;  transform:translate(-50%,-55%) scale(1.15); }
+  }
+  .hero-svg-wrap {
+    position: relative; z-index: 2;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+  .hero-wordmark {
+    position: relative; z-index: 2;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100; font-size: 22px;
+    letter-spacing: 18px; color: #7FFFD4;
+    opacity: 0; margin-top: 24px; text-indent: 18px;
+    animation: fade-up 1s ease 0.8s forwards;
+  }
+  .hero-divider {
+    position: relative; z-index: 2;
+    width: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, #2ECC8A, transparent);
+    margin: 16px auto 0; opacity: 0;
+    animation: expand-line 0.8s ease 1.2s forwards;
+  }
+  .hero-tagline {
+    position: relative; z-index: 2;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100; font-size: 10px;
+    letter-spacing: 5px; color: #2A8C65;
+    margin-top: 14px; opacity: 0;
+    animation: fade-up 1s ease 1.4s forwards;
+  }
+  @keyframes fade-up {
+    from { opacity:0; transform:translateY(8px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes expand-line {
+    from { width:0; opacity:0; }
+    to   { width:160px; opacity:.4; }
+  }
+  .cube-group {
+    opacity: 0;
+    animation: cube-in 0.6s ease forwards;
+  }
+  .cube-group:nth-child(1)  { animation-delay:.05s }
+  .cube-group:nth-child(2)  { animation-delay:.12s }
+  .cube-group:nth-child(3)  { animation-delay:.19s }
+  .cube-group:nth-child(4)  { animation-delay:.26s }
+  .cube-group:nth-child(5)  { animation-delay:.33s }
+  .cube-group:nth-child(6)  { animation-delay:.40s }
+  .cube-group:nth-child(7)  { animation-delay:.47s }
+  .cube-group:nth-child(8)  { animation-delay:.54s }
+  .cube-group:nth-child(9)  { animation-delay:.61s }
+  .cube-group:nth-child(10) { animation-delay:.68s }
+  .cube-group:nth-child(11) { animation-delay:.75s }
+  @keyframes cube-in {
+    from { opacity:0; transform:translateY(14px) scale(.88); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes shimmer {
+    0%,100% { opacity:1; }
+    50%      { opacity:.72; }
+  }
+  .ft { animation: shimmer 3s ease-in-out infinite; }
+  .ft:nth-child(3n+1) { animation-delay:0s }
+  .ft:nth-child(3n+2) { animation-delay:1s }
+  .ft:nth-child(3n)   { animation-delay:2s }
+  .particle {
+    animation: pfloat linear infinite; opacity:0;
+  }
+  @keyframes pfloat {
+    0%   { opacity:0; transform:translateY(0) scale(.5); }
+    10%  { opacity:.8; }
+    90%  { opacity:.3; }
+    100% { opacity:0; transform:translateY(-36px) scale(1); }
+  }
+</style>
+
+<div class="koin-hero">
+  <div class="hero-svg-wrap">
+    <!--
+      Isometric cube macro, s=20 (half-width):
+        Top face:   (cx,cy), (cx+s,cy+s/2), (cx,cy+s), (cx-s,cy+s/2)
+                  = (cx,cy), (cx+20,cy+10), (cx,cy+20), (cx-20,cy+10)
+        Left face:  (cx-20,cy+10),(cx,cy+20),(cx,cy+40),(cx-20,cy+30)
+        Right face: (cx+20,cy+10),(cx,cy+20),(cx,cy+40),(cx+20,cy+30)
+
+      Step down one cube: cy += 40
+      Step right-up diag: cx += 40, cy -= 20
+
+      K structure (11 cubes):
+        Vertical bar (5): cx=160, cy = 20,60,100,140,180
+        Upper arm   (3):  (cx+40,cy-20) from junction at cy=100
+                          → (200,80), (240,60), (280,40)
+        Lower arm   (3):  (cx+40,cy+20) from junction
+                          → (200,120),(240,140),(280,160)
+
+      Total K: x spans 140–300, y spans 20–200 → w=160, h=200
+      SVG viewBox 340×280, center at 170,140
+      K center: x=(140+300)/2=220, y=(20+200+40)/2=130  ← include cube height
+      Offset: tx=170-220=-50? No — let me compute with cube full height:
+        leftmost x: cx-s = 160-20 = 140
+        rightmost x: cx+s = 280+20 = 300  (arm tips)
+        top y: 20 (top of first bar cube)
+        bottom y: 180+40 = 220 (bottom of last bar cube)
+        K width = 300-140 = 160, center x = 220
+        K height = 220-20 = 200, center y = 120
+      SVG 340×280 → center = 170,140
+      translate = (170-220, 140-120) = (-50, 20)
+    -->
+    <svg width="340" height="280" viewBox="0 0 340 280" xmlns="http://www.w3.org/2000/svg" aria-label="Koin logo — K isométrico">
+      <defs>
+        <filter id="gs">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="gm">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b1"/>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="7"   result="b2"/>
+          <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="gt"  x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#AAFFDD"/><stop offset="100%" stop-color="#3CB88A"/>
+        </linearGradient>
+        <linearGradient id="gt2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7FFFD4"/><stop offset="100%" stop-color="#3CB88A"/>
+        </linearGradient>
+        <linearGradient id="gl"  x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2A8C65"/><stop offset="100%" stop-color="#1E6B4E"/>
+        </linearGradient>
+        <linearGradient id="gr"  x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1E6B4E"/><stop offset="100%" stop-color="#0D3D28"/>
+        </linearGradient>
+        <!-- ghost -->
+        <linearGradient id="ggt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1E5E44" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="#0B3320" stop-opacity=".25"/>
+        </linearGradient>
+        <linearGradient id="ggl" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0F3A2A" stop-opacity=".3"/>
+          <stop offset="100%" stop-color="#071A10" stop-opacity=".12"/>
+        </linearGradient>
+        <linearGradient id="ggr" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#071A10" stop-opacity=".2"/>
+          <stop offset="100%" stop-color="#030D08" stop-opacity=".08"/>
+        </linearGradient>
+      </defs>
+
+      <!-- translate(-50,20): centers K in 340×280 -->
+      <g transform="translate(-50,20)">
+
+        <!-- connection lines -->
+        <g filter="url(#gs)" opacity="0.45">
+          <!-- vertical bar -->
+          <line x1="160" y1="40"  x2="160" y2="60"  stroke="#2ECC8A" stroke-width=".7"/>
+          <line x1="160" y1="80"  x2="160" y2="100" stroke="#2ECC8A" stroke-width=".7"/>
+          <line x1="160" y1="120" x2="160" y2="140" stroke="#2ECC8A" stroke-width=".7"/>
+          <line x1="160" y1="160" x2="160" y2="180" stroke="#2ECC8A" stroke-width=".7"/>
+          <!-- upper arm -->
+          <line x1="180" y1="110" x2="200" y2="100" stroke="#2ECC8A" stroke-width=".7"/>
+          <line x1="220" y1="90"  x2="240" y2="80"  stroke="#2ECC8A" stroke-width=".7"/>
+          <line x1="260" y1="70"  x2="280" y2="60"  stroke="#2ECC8A" stroke-width=".7"/>
+          <!-- lower arm -->
+          <line x1="180" y1="130" x2="200" y2="140" stroke="#2ECC8A" stroke-width=".7"/>
+          <line x1="220" y1="150" x2="240" y2="160" stroke="#2ECC8A" stroke-width=".7"/>
+          <line x1="260" y1="170" x2="280" y2="180" stroke="#2ECC8A" stroke-width=".7"/>
+        </g>
+
+        <!-- node dots -->
+        <g filter="url(#gm)">
+          <circle cx="160" cy="20"  r="2.2" fill="#7FFFD4"/>
+          <circle cx="160" cy="60"  r="2.2" fill="#7FFFD4"/>
+          <circle cx="160" cy="100" r="2.2" fill="#7FFFD4"/>
+          <circle cx="160" cy="140" r="2.2" fill="#7FFFD4"/>
+          <circle cx="160" cy="180" r="2.2" fill="#7FFFD4"/>
+          <!-- arm junction dots -->
+          <circle cx="200" cy="100" r="2.2" fill="#7FFFD4"/>
+          <circle cx="200" cy="140" r="2.2" fill="#7FFFD4"/>
+          <circle cx="240" cy="80"  r="2.2" fill="#7FFFD4"/>
+          <circle cx="240" cy="160" r="2.2" fill="#7FFFD4"/>
+          <!-- tips -->
+          <circle cx="280" cy="60"  r="3"   fill="#AAFFDD"/>
+          <circle cx="280" cy="180" r="3"   fill="#AAFFDD"/>
+        </g>
+
+        <!-- ── VERTICAL BAR (cx=160) ── -->
+        <!-- v0: cy=20 -->
+        <g class="cube-group" filter="url(#gs)">
+          <polygon class="ft" points="160,20 180,30 160,40 140,30" fill="url(#gt2)" stroke="#7FFFD4" stroke-width=".55" stroke-opacity=".75"/>
+          <polygon points="140,30 160,40 160,60 140,50" fill="url(#gl)" stroke="#3CB88A" stroke-width=".35" stroke-opacity=".5"/>
+          <polygon points="180,30 160,40 160,60 180,50" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".35" stroke-opacity=".5"/>
+        </g>
+        <!-- v1: cy=60 -->
+        <g class="cube-group" filter="url(#gs)">
+          <polygon class="ft" points="160,60 180,70 160,80 140,70" fill="url(#gt2)" stroke="#7FFFD4" stroke-width=".55" stroke-opacity=".75"/>
+          <polygon points="140,70 160,80 160,100 140,90" fill="url(#gl)" stroke="#3CB88A" stroke-width=".35" stroke-opacity=".5"/>
+          <polygon points="180,70 160,80 160,100 180,90" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".35" stroke-opacity=".5"/>
+        </g>
+        <!-- v2 CENTER: cy=100 -->
+        <g class="cube-group" filter="url(#gm)">
+          <polygon class="ft" points="160,100 180,110 160,120 140,110" fill="url(#gt)" stroke="#AAFFDD" stroke-width=".8" stroke-opacity="1"/>
+          <polygon points="140,110 160,120 160,140 140,130" fill="url(#gl)" stroke="#3CB88A" stroke-width=".45" stroke-opacity=".7"/>
+          <polygon points="180,110 160,120 160,140 180,130" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".45" stroke-opacity=".7"/>
+        </g>
+        <!-- v3: cy=140 -->
+        <g class="cube-group" filter="url(#gs)">
+          <polygon class="ft" points="160,140 180,150 160,160 140,150" fill="url(#gt2)" stroke="#7FFFD4" stroke-width=".55" stroke-opacity=".75"/>
+          <polygon points="140,150 160,160 160,180 140,170" fill="url(#gl)" stroke="#3CB88A" stroke-width=".35" stroke-opacity=".5"/>
+          <polygon points="180,150 160,160 160,180 180,170" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".35" stroke-opacity=".5"/>
+        </g>
+        <!-- v4: cy=180 -->
+        <g class="cube-group" filter="url(#gs)">
+          <polygon class="ft" points="160,180 180,190 160,200 140,190" fill="url(#gt2)" stroke="#7FFFD4" stroke-width=".55" stroke-opacity=".75"/>
+          <polygon points="140,190 160,200 160,220 140,210" fill="url(#gl)" stroke="#3CB88A" stroke-width=".35" stroke-opacity=".5"/>
+          <polygon points="180,190 160,200 160,220 180,210" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".35" stroke-opacity=".5"/>
+        </g>
+
+        <!-- ── UPPER ARM ── -->
+        <!-- u1: cx=200, cy=80 -->
+        <g class="cube-group" filter="url(#gs)">
+          <polygon class="ft" points="200,80 220,90 200,100 180,90" fill="url(#gt2)" stroke="#7FFFD4" stroke-width=".55" stroke-opacity=".75"/>
+          <polygon points="180,90 200,100 200,120 180,110" fill="url(#gl)" stroke="#3CB88A" stroke-width=".35" stroke-opacity=".5"/>
+          <polygon points="220,90 200,100 200,120 220,110" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".35" stroke-opacity=".5"/>
+        </g>
+        <!-- u2: cx=240, cy=60 -->
+        <g class="cube-group" filter="url(#gs)">
+          <polygon class="ft" points="240,60 260,70 240,80 220,70" fill="url(#gt2)" stroke="#7FFFD4" stroke-width=".55" stroke-opacity=".75"/>
+          <polygon points="220,70 240,80 240,100 220,90" fill="url(#gl)" stroke="#3CB88A" stroke-width=".35" stroke-opacity=".5"/>
+          <polygon points="260,70 240,80 240,100 260,90" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".35" stroke-opacity=".5"/>
+        </g>
+        <!-- u3 TIP: cx=280, cy=40 -->
+        <g class="cube-group" filter="url(#gm)">
+          <polygon class="ft" points="280,40 300,50 280,60 260,50" fill="url(#gt)" stroke="#AAFFDD" stroke-width=".8" stroke-opacity="1"/>
+          <polygon points="260,50 280,60 280,80 260,70" fill="url(#gl)" stroke="#3CB88A" stroke-width=".45" stroke-opacity=".7"/>
+          <polygon points="300,50 280,60 280,80 300,70" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".45" stroke-opacity=".7"/>
+        </g>
+
+        <!-- ── LOWER ARM ── -->
+        <!-- d1: cx=200, cy=120 -->
+        <g class="cube-group" filter="url(#gs)">
+          <polygon class="ft" points="200,120 220,130 200,140 180,130" fill="url(#gt2)" stroke="#7FFFD4" stroke-width=".55" stroke-opacity=".75"/>
+          <polygon points="180,130 200,140 200,160 180,150" fill="url(#gl)" stroke="#3CB88A" stroke-width=".35" stroke-opacity=".5"/>
+          <polygon points="220,130 200,140 200,160 220,150" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".35" stroke-opacity=".5"/>
+        </g>
+        <!-- d2: cx=240, cy=140 -->
+        <g class="cube-group" filter="url(#gs)">
+          <polygon class="ft" points="240,140 260,150 240,160 220,150" fill="url(#gt2)" stroke="#7FFFD4" stroke-width=".55" stroke-opacity=".75"/>
+          <polygon points="220,150 240,160 240,180 220,170" fill="url(#gl)" stroke="#3CB88A" stroke-width=".35" stroke-opacity=".5"/>
+          <polygon points="260,150 240,160 240,180 260,170" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".35" stroke-opacity=".5"/>
+        </g>
+        <!-- d3 TIP: cx=280, cy=160 -->
+        <g class="cube-group" filter="url(#gm)">
+          <polygon class="ft" points="280,160 300,170 280,180 260,170" fill="url(#gt)" stroke="#AAFFDD" stroke-width=".8" stroke-opacity="1"/>
+          <polygon points="260,170 280,180 280,200 260,190" fill="url(#gl)" stroke="#3CB88A" stroke-width=".45" stroke-opacity=".7"/>
+          <polygon points="300,170 280,180 280,200 300,190" fill="url(#gr)" stroke="#1E6B4E" stroke-width=".45" stroke-opacity=".7"/>
+        </g>
+
+        <!-- ── GHOST CUBES ── -->
+        <g opacity=".38">
+          <polygon points="330,50 344,57 330,64 316,57" fill="url(#ggt)" stroke="#2ECC8A" stroke-width=".45"/>
+          <polygon points="316,57 330,64 330,78 316,71" fill="url(#ggl)" stroke="#1A6040" stroke-width=".28"/>
+          <polygon points="344,57 330,64 330,78 344,71" fill="url(#ggr)" stroke="#0F3820" stroke-width=".28"/>
+        </g>
+        <g opacity=".22">
+          <polygon points="356,88 368,94 356,100 344,94" fill="url(#ggt)" stroke="#2ECC8A" stroke-width=".38"/>
+          <polygon points="344,94 356,100 356,112 344,106" fill="url(#ggl)" stroke="#1A6040" stroke-width=".25"/>
+          <polygon points="368,94 356,100 356,112 368,106" fill="url(#ggr)" stroke="#0F3820" stroke-width=".25"/>
+        </g>
+        <g opacity=".3">
+          <polygon points="330,148 344,155 330,162 316,155" fill="url(#ggt)" stroke="#2ECC8A" stroke-width=".4"/>
+          <polygon points="316,155 330,162 330,176 316,169" fill="url(#ggl)" stroke="#1A6040" stroke-width=".25"/>
+          <polygon points="344,155 330,162 330,176 344,169" fill="url(#ggr)" stroke="#0F3820" stroke-width=".25"/>
+        </g>
+        <g opacity=".2">
+          <polygon points="90,30 104,37 90,44 76,37" fill="url(#ggt)" stroke="#2ECC8A" stroke-width=".38"/>
+          <polygon points="76,37 90,44 90,58 76,51" fill="url(#ggl)" stroke="#1A6040" stroke-width=".25"/>
+          <polygon points="104,37 90,44 90,58 104,51" fill="url(#ggr)" stroke="#0F3820" stroke-width=".25"/>
+        </g>
+        <g opacity=".15">
+          <polygon points="84,140 98,147 84,154 70,147" fill="url(#ggt)" stroke="#2ECC8A" stroke-width=".3"/>
+          <polygon points="70,147 84,154 84,168 70,161" fill="url(#ggl)" stroke="#1A6040" stroke-width=".22"/>
+          <polygon points="98,147 84,154 84,168 98,161" fill="url(#ggr)" stroke="#0F3820" stroke-width=".22"/>
+        </g>
+
+        <!-- particles -->
+        <circle class="particle" cx="220" cy="170" r="1.4" fill="#7FFFD4" style="animation-duration:3.2s;animation-delay:.5s"/>
+        <circle class="particle" cx="250" cy="130" r="1"   fill="#2ECC8A" style="animation-duration:2.8s;animation-delay:1.2s"/>
+        <circle class="particle" cx="185" cy="150" r="1.1" fill="#7FFFD4" style="animation-duration:3.6s;animation-delay:.8s"/>
+        <circle class="particle" cx="270" cy="110" r=".9"  fill="#AAFFDD" style="animation-duration:2.5s;animation-delay:2s"/>
+        <circle class="particle" cx="140" cy="120" r=".8"  fill="#2ECC8A" style="animation-duration:4s;animation-delay:.3s"/>
+        <circle class="particle" cx="295" cy="150" r="1"   fill="#7FFFD4" style="animation-duration:3s;animation-delay:1.5s"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-wordmark">koin</div>
+  <div class="hero-divider"></div>
+  <div class="hero-tagline">financial technology</div>
+</div>

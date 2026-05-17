@@ -1,0 +1,85 @@
+.splash-container {
+    background: #050E09;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.splash-container::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,204,138,0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-bg 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse-bg {
+    0%, 100% { opacity: .6; transform: translate(-50%, -50%) scale(1); }
+    50%      { opacity: 1;  transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.hero-svg-wrap {
+    position: relative;
+    z-index: 2;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+.cube-group {
+    opacity: 0;
+    animation: cube-in 0.6s ease forwards;
+}
+
+.cube-group:nth-child(1)  { animation-delay: .05s }
+.cube-group:nth-child(2)  { animation-delay: .12s }
+.cube-group:nth-child(3)  { animation-delay: .19s }
+.cube-group:nth-child(4)  { animation-delay: .26s }
+.cube-group:nth-child(5)  { animation-delay: .33s }
+.cube-group:nth-child(6)  { animation-delay: .40s }
+.cube-group:nth-child(7)  { animation-delay: .47s }
+.cube-group:nth-child(8)  { animation-delay: .54s }
+.cube-group:nth-child(9)  { animation-delay: .61s }
+.cube-group:nth-child(10) { animation-delay: .68s }
+.cube-group:nth-child(11) { animation-delay: .75s }
+
+@keyframes cube-in {
+    from { opacity: 0; transform: translateY(14px) scale(.88); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .72; }
+}
+
+.ft { 
+    animation: shimmer 3s ease-in-out infinite; 
+}
+.ft:nth-child(3n+1) { animation-delay: 0s }
+.ft:nth-child(3n+2) { animation-delay: 1s }
+.ft:nth-child(3n)   { animation-delay: 2s }
+
+.particle {
+    animation: pfloat linear infinite;
+    opacity: 0;
+}
+
+@keyframes pfloat {
+    0%   { opacity: 0; transform: translateY(0) scale(.5); }
+    10%  { opacity: .8; }
+    90%  { opacity: .3; }
+    100% { opacity: 0; transform: translateY(-36px) scale(1); }
+}

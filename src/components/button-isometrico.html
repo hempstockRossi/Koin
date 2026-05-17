@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Koin — Cube Button</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --k-bg:         #050E09;
+      --k-bg-glow:    #0B2E1C;
+      --k-shade-deep: #134A36;
+      --k-shade-mid:  #1E6B4E;
+      --k-shade-base: #2A8C65;
+      --k-green:      #2ECC8A;
+      --k-teal:       #3CB88A;
+      --k-aqua:       #7FFFD4;
+      --k-highlight:  #AAFFDD;
+      --k-font: 'Josefin Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--k-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 60px;
+      font-family: var(--k-font);
+    }
+
+    /* ── label ── */
+    .demo-label {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--k-shade-base);
+      text-align: center;
+      margin-bottom: -40px;
+    }
+
+    /* ════════════════════════════════════════
+       BTN-CUBE
+       Tamanho base: 54×54px
+       Cada quadrante: 27×27px
+       Cubo isométrico desenhado com clip-path
+    ════════════════════════════════════════ */
+    .btn-cube {
+      position: relative;
+      display: inline-block;
+      width: 54px;
+      height: 54px;
+      cursor: pointer;
+      overflow: visible;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ── quadrante base ── */
+    .q {
+      position: absolute;
+      width: 27px;
+      height: 27px;
+      box-sizing: border-box;
+      transition:
+        transform  600ms cubic-bezier(0.77, -0.25, 0.175, 1.25),
+        opacity    400ms ease;
+    }
+
+    /* bordas externas (estado fechado) */
+    .q-tl { top: 0;    left: 0;  border-top:    1.5px solid var(--k-green); border-left:   1.5px solid var(--k-green); }
+    .q-tr { top: 0;    right: 0; border-top:    1.5px solid var(--k-green); border-right:  1.5px solid var(--k-green); }
+    .q-bl { bottom: 0; left: 0;  border-bottom: 1.5px solid var(--k-green); border-left:   1.5px solid var(--k-green); }
+    .q-br { bottom: 0; right: 0; border-bottom: 1.5px solid var(--k-green); border-right:  1.5px solid var(--k-green); }
+
+    /* ponto central (cruz) */
+    .btn-cube::before,
+    .btn-cube::after {
+      content: '';
+      position: absolute;
+      background: var(--k-green);
+      opacity: 0.5;
+      transition: opacity 300ms ease;
+    }
+    .btn-cube::before { width: 1px; height: 100%; left: 50%; top: 0; transform: translateX(-50%); }
+    .btn-cube::after  { width: 100%; height: 1px; top: 50%; left: 0; transform: translateY(-50%); }
+    .btn-cube.open::before,
+    .btn-cube.open::after { opacity: 0; }
+
+    /* ── CUBO isométrico — cada quadrante vira um cubo ──
+       Usamos pseudo-elementos internos do .q para as
+       3 faces: topo, esquerda, direita                  */
+
+    /* Face topo (losango) */
+    .q::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(50% 0%, 100% 25%, 50% 50%, 0% 25%);
+      background: var(--k-aqua);
+      opacity: 0;
+      transition: opacity 300ms ease 200ms;
+    }
+
+    /* Face lateral esquerda */
+    .q::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0% 25%, 50% 50%, 50% 100%, 0% 75%);
+      background: var(--k-shade-base);
+      opacity: 0;
+      transition: opacity 300ms ease 200ms;
+    }
+
+    /* Face lateral direita — via box-shadow não é possível,
+       usamos um span interno .qr injetado via JS           */
+    .qr {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(100% 25%, 50% 50%, 50% 100%, 100% 75%);
+      background: var(--k-shade-mid);
+      opacity: 0;
+      transition: opacity 300ms ease 200ms;
+      pointer-events: none;
+    }
+
+    /* borda do cubo (glow) */
+    .qg {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(50% 0%, 100% 25%, 50% 50%, 0% 25%,
+                          0% 75%, 50% 100%, 100% 75%, 100% 25%);
+      border: none;
+      opacity: 0;
+      transition: opacity 300ms ease 200ms;
+      pointer-events: none;
+      box-shadow: 0 0 8px var(--k-aqua);
+    }
+
+    /* ── OPEN: quadrantes se afastam e mostram cubos ── */
+    .btn-cube.open .q-tl { transform: translate(-14px, -14px); }
+    .btn-cube.open .q-tr { transform: translate( 14px, -14px); }
+    .btn-cube.open .q-bl { transform: translate(-14px,  14px); }
+    .btn-cube.open .q-br { transform: translate( 14px,  14px); }
+
+    /* bordas somem, faces aparecem */
+    .btn-cube.open .q {
+      border-color: transparent;
+    }
+    .btn-cube.open .q::before,
+    .btn-cube.open .q::after {
+      opacity: 1;
+    }
+    .btn-cube.open .qr,
+    .btn-cube.open .qg {
+      opacity: 1;
+    }
+
+    /* glow no botão aberto */
+    .btn-cube.open {
+      filter: drop-shadow(0 0 10px rgba(127,255,212,0.3));
+    }
+
+    /* ── hover (fechado) ── */
+    .btn-cube:not(.open):hover .q {
+      border-color: var(--k-aqua);
+    }
+    .btn-cube:not(.open):hover {
+      filter: drop-shadow(0 0 6px rgba(46,204,138,0.25));
+    }
+    .btn-cube:not(.open):hover::before,
+    .btn-cube:not(.open):hover::after {
+      background: var(--k-aqua);
+      opacity: 0.7;
+    }
+
+    /* ════════════════════════════════════════
+       TAMANHOS  (modifier classes)
+    ════════════════════════════════════════ */
+    .btn-cube-sm { width: 36px; height: 36px; }
+    .btn-cube-sm .q { width: 18px; height: 18px; }
+
+    .btn-cube-lg { width: 72px; height: 72px; }
+    .btn-cube-lg .q { width: 36px; height: 36px; }
+    .btn-cube-lg.open .q-tl { transform: translate(-18px, -18px); }
+    .btn-cube-lg.open .q-tr { transform: translate( 18px, -18px); }
+    .btn-cube-lg.open .q-bl { transform: translate(-18px,  18px); }
+    .btn-cube-lg.open .q-br { transform: translate( 18px,  18px); }
+
+    /* ── showcase ── */
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .col span {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--k-shade-base);
+    }
+
+    /* ── hint ── */
+    .hint {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--k-shade-mid);
+      text-align: center;
+    }
+
+    /* ── usage block ── */
+    pre {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--k-shade-base);
+      line-height: 1.8;
+      background: var(--k-shade-deep);
+      padding: 24px 28px;
+      border-radius: 3px;
+      border-left: 2px solid var(--k-shade-mid);
+      max-width: 480px;
+      width: 100%;
+    }
+    pre .c { color: var(--k-teal); }
+  </style>
+</head>
+<body>
+
+  <p class="demo-label">koin · cube button</p>
+
+  <div class="row">
+
+    <div class="col">
+      <!-- SM -->
+      <a class="btn-cube btn-cube-sm" href="#">
+        <div class="q q-tl"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-tr"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-bl"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-br"><div class="qr"></div><div class="qg"></div></div>
+      </a>
+      <span>sm</span>
+    </div>
+
+    <div class="col">
+      <!-- MD (padrão) -->
+      <a class="btn-cube" href="#">
+        <div class="q q-tl"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-tr"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-bl"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-br"><div class="qr"></div><div class="qg"></div></div>
+      </a>
+      <span>md</span>
+    </div>
+
+    <div class="col">
+      <!-- LG -->
+      <a class="btn-cube btn-cube-lg" href="#">
+        <div class="q q-tl"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-tr"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-bl"><div class="qr"></div><div class="qg"></div></div>
+        <div class="q q-br"><div class="qr"></div><div class="qg"></div></div>
+      </a>
+      <span>lg</span>
+    </div>
+
+  </div>
+
+  <p class="hint">clique para abrir · clique novamente para fechar</p>
+
+  <pre><span class="c">&lt;!-- md (padrão) --&gt;</span>
+&lt;a class="btn-cube" href="#"&gt;
+  &lt;div class="q q-tl"&gt;&lt;div class="qr"&gt;&lt;/div&gt;&lt;div class="qg"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="q q-tr"&gt;&lt;div class="qr"&gt;&lt;/div&gt;&lt;div class="qg"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="q q-bl"&gt;&lt;div class="qr"&gt;&lt;/div&gt;&lt;div class="qg"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="q q-br"&gt;&lt;div class="qr"&gt;&lt;/div&gt;&lt;div class="qg"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/a&gt;
+
+<span class="c">&lt;!-- tamanhos: btn-cube-sm | (padrão) | btn-cube-lg --&gt;</span>
+&lt;a class="btn-cube btn-cube-lg" href="#"&gt;...&lt;/a&gt;</pre>
+
+  <script>
+    document.querySelectorAll('.btn-cube').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        this.classList.toggle('open');
+      });
+    });
+  </script>
+
+</body>
+</html>

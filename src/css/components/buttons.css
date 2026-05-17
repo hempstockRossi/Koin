@@ -1,0 +1,571 @@
+/* ───────────────────────────────────────────── */
+/* KOIN DESIGN TOKENS */
+/* ───────────────────────────────────────────── */
+
+:root {
+
+  --k-bg: #050E09;
+  --k-bg-glow: #0B2E1C;
+
+  --k-shade-deep: #134A36;
+  --k-shade-mid: #1E6B4E;
+  --k-shade-base: #2A8C65;
+
+  --k-green: #2ECC8A;
+  --k-teal: #3CB88A;
+  --k-aqua: #7FFFD4;
+  --k-highlight: #AAFFDD;
+
+  --k-font: 'Josefin Sans', sans-serif;
+
+  --k-radius: 3px;
+
+  --k-tracking: 3px;
+
+  --k-transition: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+/* ───────────────────────────────────────────── */
+/* RESET */
+/* ───────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+
+  box-sizing: border-box;
+
+  margin: 0;
+  padding: 0;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* BODY */
+/* ───────────────────────────────────────────── */
+
+body {
+
+  background: var(--k-bg);
+
+  font-family: var(--k-font);
+
+  color: var(--k-aqua);
+
+  min-height: 100vh;
+
+  padding: 60px 40px;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* BTN BASE */
+/* ───────────────────────────────────────────── */
+
+.btn {
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-family: var(--k-font);
+
+  font-weight: 300;
+
+  letter-spacing: var(--k-tracking);
+
+  text-transform: lowercase;
+
+  text-decoration: none;
+
+  border: none;
+
+  border-radius: var(--k-radius);
+
+  cursor: pointer;
+
+  position: relative;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  transition:
+    background var(--k-transition),
+    color var(--k-transition),
+    border-color var(--k-transition),
+    box-shadow var(--k-transition),
+    transform var(--k-transition),
+    opacity var(--k-transition);
+
+  -webkit-font-smoothing: antialiased;
+
+}
+
+.btn:focus-visible {
+
+  outline: 1.5px solid var(--k-aqua);
+
+  outline-offset: 3px;
+
+}
+
+.btn:active {
+
+  transform: scale(0.975);
+
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+
+  opacity: 0.32;
+
+  cursor: not-allowed;
+
+  pointer-events: none;
+
+}
+
+/* Ripple */
+
+.btn::after {
+
+  content: '';
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(127,255,212,0.12) 0%,
+      transparent 70%
+    );
+
+  opacity: 0;
+
+  transition: opacity 400ms ease;
+
+}
+
+.btn:hover::after {
+
+  opacity: 1;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* SIZES */
+/* ───────────────────────────────────────────── */
+
+.btn-sm {
+
+  height: 34px;
+
+  padding: 0 18px;
+
+  font-size: 10px;
+
+}
+
+.btn-md {
+
+  height: 44px;
+
+  padding: 0 28px;
+
+  font-size: 11px;
+
+}
+
+.btn-lg {
+
+  height: 54px;
+
+  padding: 0 40px;
+
+  font-size: 13px;
+
+}
+
+.btn-xl {
+
+  height: 64px;
+
+  padding: 0 52px;
+
+  font-size: 14px;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* PRIMARY */
+/* ───────────────────────────────────────────── */
+
+.btn-primary {
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--k-teal) 0%,
+      var(--k-shade-base) 100%
+    );
+
+  color: var(--k-bg);
+
+  border: 1px solid transparent;
+
+  font-weight: 400;
+
+  box-shadow:
+    0 0 0 0 rgba(46,204,138,0),
+    0 2px 12px rgba(46,204,138,0.2);
+
+}
+
+.btn-primary:hover {
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--k-aqua) 0%,
+      var(--k-teal) 100%
+    );
+
+  box-shadow:
+    0 0 20px rgba(127,255,212,0.25),
+    0 4px 20px rgba(46,204,138,0.3);
+
+  transform: translateY(-1px);
+
+}
+
+/* ───────────────────────────────────────────── */
+/* OUTLINE */
+/* ───────────────────────────────────────────── */
+
+.btn-outline {
+
+  background: transparent;
+
+  color: var(--k-aqua);
+
+  border: 1px solid var(--k-green);
+
+}
+
+.btn-outline:hover {
+
+  background: rgba(46,204,138,0.06);
+
+  border-color: var(--k-aqua);
+
+  color: var(--k-highlight);
+
+  box-shadow:
+    0 0 16px rgba(127,255,212,0.15),
+    inset 0 0 16px rgba(127,255,212,0.04);
+
+  transform: translateY(-1px);
+
+}
+
+/* ───────────────────────────────────────────── */
+/* GHOST */
+/* ───────────────────────────────────────────── */
+
+.btn-ghost {
+
+  background: transparent;
+
+  color: var(--k-green);
+
+  border: 1px solid transparent;
+
+}
+
+.btn-ghost:hover {
+
+  color: var(--k-aqua);
+
+  background: rgba(46,204,138,0.05);
+
+  border-color: rgba(46,204,138,0.15);
+
+}
+
+/* ───────────────────────────────────────────── */
+/* SUBTLE */
+/* ───────────────────────────────────────────── */
+
+.btn-subtle {
+
+  background: var(--k-shade-deep);
+
+  color: var(--k-teal);
+
+  border: 1px solid var(--k-shade-mid);
+
+}
+
+.btn-subtle:hover {
+
+  background: var(--k-shade-mid);
+
+  color: var(--k-aqua);
+
+  border-color: var(--k-shade-base);
+
+  transform: translateY(-1px);
+
+}
+
+/* ───────────────────────────────────────────── */
+/* DANGER */
+/* ───────────────────────────────────────────── */
+
+.btn-danger {
+
+  background: transparent;
+
+  color: #FF6B6B;
+
+  border: 1px solid rgba(255,107,107,0.5);
+
+}
+
+.btn-danger:hover {
+
+  background: rgba(255,107,107,0.08);
+
+  border-color: #FF6B6B;
+
+  box-shadow: 0 0 14px rgba(255,107,107,0.15);
+
+  transform: translateY(-1px);
+
+}
+
+/* ───────────────────────────────────────────── */
+/* FULL WIDTH */
+/* ───────────────────────────────────────────── */
+
+.btn-full {
+
+  width: 100%;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* ICON BUTTON */
+/* ───────────────────────────────────────────── */
+
+.btn-icon {
+
+  padding: 0;
+
+  border-radius: 3px;
+
+}
+
+.btn-icon.btn-sm {
+
+  width: 34px;
+
+}
+
+.btn-icon.btn-md {
+
+  width: 44px;
+
+}
+
+.btn-icon.btn-lg {
+
+  width: 54px;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* LOADING */
+/* ───────────────────────────────────────────── */
+
+.btn-loading {
+
+  pointer-events: none;
+
+  opacity: 0.7;
+
+}
+
+.btn-loading .btn-text {
+
+  opacity: 0;
+
+}
+
+.btn-loading::before {
+
+  content: '';
+
+  position: absolute;
+
+  width: 14px;
+  height: 14px;
+
+  border: 1.5px solid currentColor;
+
+  border-top-color: transparent;
+
+  border-radius: 50%;
+
+  animation: spin 700ms linear infinite;
+
+}
+
+@keyframes spin {
+
+  to {
+
+    transform: rotate(360deg);
+
+  }
+
+}
+
+/* ───────────────────────────────────────────── */
+/* ICONS */
+/* ───────────────────────────────────────────── */
+
+.btn svg {
+
+  width: 14px;
+  height: 14px;
+
+  flex-shrink: 0;
+
+}
+
+.btn-lg svg,
+.btn-xl svg {
+
+  width: 16px;
+  height: 16px;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* LAYOUT */
+/* ───────────────────────────────────────────── */
+
+.showcase {
+
+  max-width: 800px;
+
+  margin: 0 auto;
+
+}
+
+.section-label {
+
+  font-size: 9px;
+
+  font-weight: 300;
+
+  letter-spacing: 4px;
+
+  color: var(--k-shade-base);
+
+  text-transform: lowercase;
+
+  margin-bottom: 20px;
+
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid var(--k-shade-deep);
+
+}
+
+.row {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 40px;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* BRAND */
+/* ───────────────────────────────────────────── */
+
+.brand {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-bottom: 52px;
+
+  padding-bottom: 36px;
+
+  border-bottom: 1px solid var(--k-shade-deep);
+
+}
+
+.brand-name {
+
+  font-size: 22px;
+
+  font-weight: 100;
+
+  letter-spacing: 10px;
+
+  color: var(--k-aqua);
+
+  opacity: 0.85;
+
+}
+
+.brand-sub {
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+  color: var(--k-shade-base);
+
+  margin-top: 2px;
+
+}
+
+/* ───────────────────────────────────────────── */
+/* FULL WIDTH BOX */
+/* ───────────────────────────────────────────── */
+
+.full-width-box {
+
+  max-width: 360px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-bottom: 40px;
+
+}

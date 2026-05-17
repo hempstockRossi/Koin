@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Koin | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../src/css/layout/sidebar.css" />
+    <link rel="stylesheet" href="../src/css/components/modal.css" />
+    <link rel="stylesheet" href="../src/css/pages/dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <!-- ── Sidebar ── -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">Koin</div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link active">
+            <span class="sidebar-icon">◈</span> Visão Geral
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="sidebar-icon">◉</span> Mercados
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="sidebar-icon">◎</span> Carteira
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="sidebar-icon">◐</span> Ferramentas
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="sidebar-icon">◑</span> Análises
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="./home.html" class="btn-logout">Sair</a>
+        </div>
+      </aside>
+
+      <!-- ── Main ── -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="content-header">
+          <div class="user-welcome">
+            <h1>Olá, Investidor</h1>
+            <p>Aqui está o resumo da sua estratégia hoje.</p>
+          </div>
+          <div class="header-actions">
+            <button
+              class="btn-action-primary"
+              onclick="
+                document
+                  .getElementById('modal-overlay')
+                  .classList.add('is-open')
+              "
+            >
+              + Novo Aporte
+            </button>
+            <div class="user-avatar">U</div>
+          </div>
+        </header>
+
+        <!-- Métricas -->
+        <section class="metrics-grid">
+          <div class="crypto-card">
+            <div class="card-header">
+              <div class="brand-info">
+                <div class="brand-icon">💰</div>
+                <div class="brand-text">
+                  <span class="card-title">Patrimônio Koin</span>
+                  <span class="card-subtitle">Carteira Total</span>
+                </div>
+              </div>
+              <span class="badge">+12.4%</span>
+            </div>
+            <div class="card-body">
+              <span class="currency-symbol">R$</span>
+              <span class="main-balance">14.850,00</span>
+            </div>
+            <div class="card-footer">
+              <span class="info-label">Rendimento (Mês)</span>
+              <span class="info-value">+ R$ 1.642,10</span>
+            </div>
+          </div>
+
+          <div class="crypto-card">
+            <div class="card-header">
+              <div class="brand-info">
+                <div class="brand-icon">⚡</div>
+                <div class="brand-text">
+                  <span class="card-title">Simulador Ativo</span>
+                  <span class="card-subtitle">Estratégia em curso</span>
+                </div>
+              </div>
+              <span class="badge">Ativo</span>
+            </div>
+            <div class="card-body">
+              <span class="currency-symbol">R$</span>
+              <span class="main-balance">3.200,00</span>
+            </div>
+            <div class="card-footer">
+              <span class="info-label">Projeção (Ano)</span>
+              <span class="info-value">+ R$ 8.400,00</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Access — mesmo estilo da home -->
+        <section class="quick-access">
+          <h2 class="section-title">Acesso Rápido</h2>
+          <div class="cards-grid">
+            <div
+              class="square-card"
+              onclick="
+                document
+                  .getElementById('modal-overlay')
+                  .classList.add('is-open')
+              "
+            >
+              <div class="card-icon">⚡</div>
+              <div class="card-info">
+                <h3>Simulação</h3>
+                <p>Abra o painel interativo</p>
+              </div>
+            </div>
+
+            <div class="square-card">
+              <div class="card-icon">📈</div>
+              <div class="card-info">
+                <h3>Mercados</h3>
+                <p>Análises em tempo real</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title">Novo Aporte</h2>
+          <button
+            class="modal-close"
+            aria-label="Fechar"
+            onclick="
+              document
+                .getElementById('modal-overlay')
+                .classList.remove('is-open')
+            "
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Configure os valores do seu novo aporte para simular sua estratégia
+            de investimento.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            onclick="
+              document
+                .getElementById('modal-overlay')
+                .classList.remove('is-open')
+            "
+          >
+            Cancelar
+          </button>
+          <button class="btn btn-primary">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

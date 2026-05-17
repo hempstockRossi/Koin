@@ -1,0 +1,108 @@
+/* ── Layout base ── */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+  background-color: #050e09;
+  font-family: "Inter", sans-serif;
+  color: #ffffff;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  background-color: #050e09;
+  border-right: 1px solid rgba(46, 204, 138, 0.08);
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+  background: linear-gradient(135deg, #3cb88a, #7fffd4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 8px;
+}
+
+/* ── Nav links ── */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: #2a8c65;
+  text-decoration: none;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(46, 204, 138, 0.06);
+  color: #7fffd4;
+}
+
+.sidebar-link.active {
+  background: rgba(46, 204, 138, 0.08);
+  color: #7fffd4;
+  border-left: 2px solid #2ecc8a;
+  padding-left: 10px;
+}
+
+.sidebar-icon {
+  font-size: 14px;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* ── Footer ── */
+.sidebar-footer {
+  padding: 16px 0 0;
+  border-top: 1px solid rgba(46, 204, 138, 0.08);
+}
+
+.btn-logout {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: #2a8c65;
+  text-decoration: none;
+  text-transform: lowercase;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: color 220ms ease, background 220ms ease;
+}
+
+.btn-logout:hover {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.06);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+}

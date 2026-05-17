@@ -1,0 +1,108 @@
+.site-footer {
+  background: var(--k-bg);
+  border-top: 1px solid var(--k-shade-deep);
+  padding: 60px 0 28px;
+  margin-top: 0;
+  font-family: var(--k-font);
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px;
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+/* ── Brand col ── */
+.footer-brand {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--k-teal), var(--k-aqua));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 14px;
+  text-transform: lowercase;
+}
+
+.footer-desc {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: var(--k-shade-base);
+  max-width: 220px;
+  line-height: 1.8;
+}
+
+/* ── Nav cols ── */
+.footer-col-title {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: var(--k-tracking);
+  text-transform: uppercase;
+  color: var(--k-teal);
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-link {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 1.5px;
+  color: var(--k-shade-base);
+  text-decoration: none;
+  text-transform: lowercase;
+  transition: color var(--k-transition);
+}
+
+.footer-link:hover {
+  color: var(--k-aqua);
+}
+
+/* ── Bottom bar ── */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 30px 0;
+  border-top: 1px solid var(--k-shade-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-bottom p {
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  color: var(--k-shade-base);
+  text-transform: lowercase;
+  opacity: 0.5;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-desc {
+    max-width: 100%;
+  }
+}
