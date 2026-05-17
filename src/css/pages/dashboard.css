@@ -17,14 +17,14 @@
 .user-welcome h1 {
   font-size: 26px;
   font-weight: 600;
-  color: #aaffdd;
+  color: var(--k-highlight);
   margin-bottom: 4px;
   letter-spacing: -0.3px;
 }
 
 .user-welcome p {
   font-size: 13px;
-  color: #2a8c65;
+  color: var(--k-shade-base);
   font-weight: 300;
 }
 
@@ -35,8 +35,8 @@
 }
 
 .btn-action-primary {
-  background: linear-gradient(135deg, #3cb88a, #2a8c65);
-  color: #050e09;
+  background: linear-gradient(135deg, var(--k-teal), var(--k-shade-base));
+  color: var(--k-bg);
   border: none;
   padding: 10px 20px;
   border-radius: 6px;
@@ -49,7 +49,7 @@
 }
 
 .btn-action-primary:hover {
-  background: linear-gradient(135deg, #7fffd4, #3cb88a);
+  background: linear-gradient(135deg, var(--k-aqua), var(--k-teal));
   box-shadow: 0 4px 20px rgba(46, 204, 138, 0.3);
   transform: translateY(-1px);
 }
@@ -59,7 +59,7 @@
   height: 40px;
   background: rgba(46, 204, 138, 0.1);
   border: 1px solid rgba(46, 204, 138, 0.3);
-  color: #7fffd4;
+  color: var(--k-aqua);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -71,7 +71,7 @@
 }
 
 .user-avatar:hover {
-  border-color: #2ecc8a;
+  border-color: var(--k-green);
 }
 
 /* ── Metrics grid ── */
@@ -123,20 +123,20 @@
 .card-title {
   font-size: 13px;
   font-weight: 500;
-  color: #aaffdd;
+  color: var(--k-highlight);
   letter-spacing: 0.3px;
 }
 
 .card-subtitle {
   font-size: 10px;
-  color: #2a8c65;
+  color: var(--k-shade-base);
   font-weight: 300;
   letter-spacing: 0.5px;
 }
 
 .badge {
   background: rgba(46, 204, 138, 0.1);
-  color: #2ecc8a;
+  color: var(--k-green);
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 11px;
@@ -153,13 +153,13 @@
 .currency-symbol {
   font-size: 16px;
   font-weight: 400;
-  color: #2a8c65;
+  color: var(--k-shade-base);
 }
 
 .main-balance {
   font-size: 30px;
   font-weight: 600;
-  color: #aaffdd;
+  color: var(--k-highlight);
   letter-spacing: -0.5px;
 }
 
@@ -173,7 +173,7 @@
 
 .info-label {
   font-size: 10px;
-  color: #2a8c65;
+  color: var(--k-shade-base);
   text-transform: uppercase;
   letter-spacing: 1px;
   font-weight: 300;
@@ -182,7 +182,7 @@
 .info-value {
   font-size: 13px;
   font-weight: 500;
-  color: #2ecc8a;
+  color: var(--k-green);
 }
 
 /* ── Quick access (cards da home) ── */
@@ -193,11 +193,11 @@
 }
 
 .section-title {
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 400;
-  letter-spacing: 3px;
+  letter-spacing: var(--k-tracking);
   text-transform: uppercase;
-  color: #2a8c65;
+  color: var(--k-teal);
   opacity: 0.7;
 }
 
@@ -224,27 +224,27 @@
 }
 
 .square-card:hover {
-  border-color: #2ecc8a;
+  border-color: var(--k-green);
   transform: translateY(-4px);
   box-shadow: 0 10px 20px rgba(46, 204, 138, 0.05);
 }
 
 .square-card .card-icon {
   font-size: 20px;
-  color: #7fffd4;
+  color: var(--k-aqua);
 }
 
 .square-card .card-info h3 {
   font-size: 13px;
   font-weight: 400;
-  color: #aaffdd;
+  color: var(--k-highlight);
   margin-bottom: 4px;
   letter-spacing: 0.5px;
 }
 
 .square-card .card-info p {
   font-size: 10px;
-  color: #2a8c65;
+  color: var(--k-shade-base);
   font-weight: 300;
 }
 

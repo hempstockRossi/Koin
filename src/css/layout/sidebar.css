@@ -3,9 +3,7 @@
   display: grid;
   grid-template-columns: 220px 1fr;
   min-height: 100vh;
-  background-color: #050e09;
-  font-family: "Inter", sans-serif;
-  color: #ffffff;
+  background-color: var(--k-bg);
 }
 
 /* ── Sidebar ── */
