@@ -1,5 +1,10 @@
-/* ── Main content area ── */
-.main-content {
+/* ========================================================================== */
+/* Dashboard Page Styles                                                       */
+/* Estilos escopados via IDs para evitar conflitos com outras páginas          */
+/* ========================================================================== */
+
+/* ── Main content ── */
+#dash-main {
   padding: 40px;
   display: flex;
   flex-direction: column;
@@ -8,13 +13,13 @@
 }
 
 /* ── Content header ── */
-.content-header {
+#dash-main .content-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.user-welcome h1 {
+#dash-main .user-welcome h1 {
   font-size: 26px;
   font-weight: 600;
   color: var(--k-highlight);
@@ -22,19 +27,19 @@
   letter-spacing: -0.3px;
 }
 
-.user-welcome p {
+#dash-main .user-welcome p {
   font-size: 13px;
   color: var(--k-shade-base);
   font-weight: 300;
 }
 
-.header-actions {
+#dash-main .header-actions {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-.btn-action-primary {
+#dash-main .btn-action-primary {
   background: linear-gradient(135deg, var(--k-teal), var(--k-shade-base));
   color: var(--k-bg);
   border: none;
@@ -48,13 +53,13 @@
   box-shadow: 0 2px 12px rgba(46, 204, 138, 0.2);
 }
 
-.btn-action-primary:hover {
+#dash-main .btn-action-primary:hover {
   background: linear-gradient(135deg, var(--k-aqua), var(--k-teal));
   box-shadow: 0 4px 20px rgba(46, 204, 138, 0.3);
   transform: translateY(-1px);
 }
 
-.user-avatar {
+#dash-main .user-avatar {
   width: 40px;
   height: 40px;
   background: rgba(46, 204, 138, 0.1);
@@ -70,18 +75,18 @@
   transition: border-color 220ms ease;
 }
 
-.user-avatar:hover {
+#dash-main .user-avatar:hover {
   border-color: var(--k-green);
 }
 
 /* ── Metrics grid ── */
-.metrics-grid {
+#dash-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
 }
 
-.crypto-card {
+#dash-metrics .crypto-card {
   background: rgba(11, 46, 28, 0.2);
   border: 1px solid rgba(46, 204, 138, 0.12);
   border-radius: 14px;
@@ -92,49 +97,49 @@
   transition: border-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
 }
 
-.crypto-card:hover {
+#dash-metrics .crypto-card:hover {
   border-color: rgba(46, 204, 138, 0.3);
   transform: translateY(-3px);
   box-shadow: 0 10px 30px rgba(46, 204, 138, 0.06);
 }
 
-.card-header {
+#dash-metrics .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.brand-info {
+#dash-metrics .brand-info {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.brand-icon {
+#dash-metrics .brand-icon {
   font-size: 20px;
 }
 
-.brand-text {
+#dash-metrics .brand-text {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.card-title {
+#dash-metrics .card-title {
   font-size: 13px;
   font-weight: 500;
   color: var(--k-highlight);
   letter-spacing: 0.3px;
 }
 
-.card-subtitle {
+#dash-metrics .card-subtitle {
   font-size: 10px;
   color: var(--k-shade-base);
   font-weight: 300;
   letter-spacing: 0.5px;
 }
 
-.badge {
+#dash-metrics .badge {
   background: rgba(46, 204, 138, 0.1);
   color: var(--k-green);
   padding: 4px 10px;
@@ -144,26 +149,26 @@
   border: 1px solid rgba(46, 204, 138, 0.2);
 }
 
-.card-body {
+#dash-metrics .card-body {
   display: flex;
   align-items: baseline;
   gap: 6px;
 }
 
-.currency-symbol {
+#dash-metrics .currency-symbol {
   font-size: 16px;
   font-weight: 400;
   color: var(--k-shade-base);
 }
 
-.main-balance {
+#dash-metrics .main-balance {
   font-size: 30px;
   font-weight: 600;
   color: var(--k-highlight);
   letter-spacing: -0.5px;
 }
 
-.card-footer {
+#dash-metrics .card-footer {
   border-top: 1px solid rgba(46, 204, 138, 0.08);
   padding-top: 14px;
   display: flex;
@@ -171,7 +176,7 @@
   gap: 4px;
 }
 
-.info-label {
+#dash-metrics .info-label {
   font-size: 10px;
   color: var(--k-shade-base);
   text-transform: uppercase;
@@ -179,20 +184,20 @@
   font-weight: 300;
 }
 
-.info-value {
+#dash-metrics .info-value {
   font-size: 13px;
   font-weight: 500;
   color: var(--k-green);
 }
 
-/* ── Quick access (cards da home) ── */
-.quick-access {
+/* ── Quick access ── */
+#dash-quick-access {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.section-title {
+#dash-quick-access .section-title {
   font-size: 9px;
   font-weight: 400;
   letter-spacing: var(--k-tracking);
@@ -201,13 +206,13 @@
   opacity: 0.7;
 }
 
-.cards-grid {
+#dash-quick-access .cards-grid {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
 }
 
-.square-card {
+#dash-quick-access .square-card {
   background: rgba(11, 31, 21, 0.4);
   border: 1px solid rgba(46, 204, 138, 0.15);
   backdrop-filter: blur(8px);
@@ -223,18 +228,18 @@
   transition: border-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
 }
 
-.square-card:hover {
+#dash-quick-access .square-card:hover {
   border-color: var(--k-green);
   transform: translateY(-4px);
   box-shadow: 0 10px 20px rgba(46, 204, 138, 0.05);
 }
 
-.square-card .card-icon {
+#dash-quick-access .card-icon {
   font-size: 20px;
   color: var(--k-aqua);
 }
 
-.square-card .card-info h3 {
+#dash-quick-access .card-info h3 {
   font-size: 13px;
   font-weight: 400;
   color: var(--k-highlight);
@@ -242,7 +247,7 @@
   letter-spacing: 0.5px;
 }
 
-.square-card .card-info p {
+#dash-quick-access .card-info p {
   font-size: 10px;
   color: var(--k-shade-base);
   font-weight: 300;
@@ -250,11 +255,11 @@
 
 /* ── Responsive ── */
 @media (max-width: 1024px) {
-  .main-content {
+  #dash-main {
     padding: 24px;
   }
 
-  .content-header {
+  #dash-main .content-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
@@ -262,11 +267,11 @@
 }
 
 @media (max-width: 640px) {
-  .metrics-grid {
+  #dash-metrics {
     grid-template-columns: 1fr;
   }
 
-  .square-card {
+  #dash-quick-access .square-card {
     width: 140px;
     height: 140px;
   }

@@ -1,0 +1,298 @@
+<!doctype html>
+<!-- Define o tipo do documento como HTML5 — sempre a primeira linha -->
+
+<html lang="pt-BR">
+<!-- <html> é a raiz de toda a página. lang="pt-BR" diz ao navegador que o idioma é português -->
+
+<head>
+  <!-- <head> contém informações sobre a página que NÃO aparecem na tela -->
+
+  <meta charset="UTF-8" />
+  <!-- charset="UTF-8" garante que acentos e caracteres especiais funcionem corretamente -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- viewport faz a página se adaptar ao tamanho da tela (essencial para celular) -->
+
+  <title>Koin | Criptomoedas</title>
+  <!-- <title> define o texto que aparece na aba do navegador -->
+
+  <link rel="stylesheet" href="../src/css/pages/criptomoedas.css" />
+  <!-- <link> conecta o arquivo CSS à página. href aponta o caminho do arquivo -->
+  <!-- "../" sobe uma pasta (saindo de /pages) para acessar /src/css/main.css -->
+
+</head>
+
+<body>
+  <!-- <body> contém tudo que aparece visualmente na página -->
+
+  <!-- ════════════════════════════════════════════════════════════
+       LAYOUT PRINCIPAL
+       Usa o mesmo padrão do dashboard: sidebar + conteúdo lado a lado
+       A classe "dashboard-layout" já está estilizada no sidebar.css
+  ════════════════════════════════════════════════════════════ -->
+  <div class="dashboard-layout">
+
+    <!-- ── SIDEBAR (barra lateral de navegação) ──────────────────
+         <aside> é um elemento semântico para conteúdo lateral/complementar
+         id="crypto-sidebar" identifica este elemento de forma única na página
+    ─────────────────────────────────────────────────────────────── -->
+    <aside class="sidebar" id="crypto-sidebar">
+
+      <div class="sidebar-brand">Koin</div>
+      <!-- Logo/nome da marca no topo da sidebar -->
+
+      <nav class="sidebar-nav">
+        <!-- <nav> marca um bloco de links de navegação (semântico para acessibilidade) -->
+
+        <a href="./dashboard.html" class="sidebar-link">
+          <span class="sidebar-icon">◈</span> Visão Geral
+        </a>
+        <!-- <a href="..."> cria um link. class="sidebar-link" aplica o estilo do menu -->
+        <!-- <span> é um container inline — aqui usado para o ícone ao lado do texto -->
+
+        <a href="#" class="sidebar-link">
+          <span class="sidebar-icon">◉</span> Mercados
+        </a>
+        <!-- href="#" é um link vazio, não navega — útil para páginas ainda não criadas -->
+
+        <a href="./criptomoedas.html" class="sidebar-link active">
+          <span class="sidebar-icon">◉</span> Criptomoedas
+        </a>
+        <!-- class="sidebar-link active" aplica dois estilos ao mesmo tempo:
+             "sidebar-link" = estilo padrão do item
+             "active"       = estilo extra que marca o item atual (borda verde à esquerda) -->
+
+        <a href="#" class="sidebar-link">
+          <span class="sidebar-icon">◎</span> Carteira
+        </a>
+
+        <a href="#" class="sidebar-link">
+          <span class="sidebar-icon">◐</span> Ativos Financeiros
+        </a>
+
+        <a href="#" class="sidebar-link">
+          <span class="sidebar-icon">◑</span> Análises
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- Rodapé da sidebar — separado do nav principal -->
+
+        <a href="#" class="sidebar-link">
+          <span class="sidebar-icon">◑</span> Configurações
+        </a>
+
+        <a href="./home.html" class="btn-logout">Sair</a>
+        <!-- btn-logout é uma classe estilizada no sidebar.css com cor vermelha no hover -->
+      </div>
+
+    </aside>
+    <!-- Fim da sidebar -->
+
+
+    <!-- ── CONTEÚDO PRINCIPAL ─────────────────────────────────────
+         <main> é o elemento semântico para o conteúdo central da página
+         id="crypto-main" identifica este bloco (útil para CSS e JavaScript)
+    ─────────────────────────────────────────────────────────────── -->
+    <main class="main-content" id="crypto-main">
+
+      <!-- ── CABEÇALHO DA SEÇÃO ──────────────────────────────────
+           Título e descrição do que o usuário está vendo
+      ─────────────────────────────────────────────────────────── -->
+      <header class="content-header">
+        <!-- <header> aqui é o cabeçalho desta seção (não da página toda) -->
+
+        <div class="user-welcome">
+          <h1>Criptomoedas</h1>
+          <!-- <h1> é o título principal. Só deve existir UM por página -->
+
+          <p>Acompanhe os ativos digitais do seu portfólio.</p>
+          <!-- <p> é um parágrafo — texto comum -->
+        </div>
+
+      </header>
+      <!-- Fim do cabeçalho -->
+
+
+      <!-- ══════════════════════════════════════════════════════════
+           SEÇÃO: COTAÇÕES AO VIVO
+           Os preços são puxados em tempo real pelo apicriptos.js
+           via WebSocket da Coinext (wss://api.coinext.com.br/WSGateway/)
+           Os ids "live-price-btc" e "live-price-eth" são os alvos
+           que o JavaScript atualiza automaticamente
+      ══════════════════════════════════════════════════════════ -->
+      <section id="crypto-live">
+
+        <div class="live-header">
+          <h2 class="section-title">Cotações ao Vivo</h2>
+
+          <!-- Indicador de status da conexão WebSocket -->
+          <div class="live-indicator">
+            <span id="live-status-dot" data-status="conectando"></span>
+            <span id="live-status-label">conectando...</span>
+          </div>
+        </div>
+
+        <div class="live-ticker">
+
+          <!-- Item Bitcoin -->
+          <div class="ticker-item">
+            <img src="../assets/icons/icon-bitcoin.png" alt="Bitcoin" class="ticker-icon" />
+            <div class="ticker-name">
+              Bitcoin
+              <span class="ticker-symbol">BTC / BRL</span>
+            </div>
+            <!-- O JS substitui o "—" pelo preço real quando conectar -->
+            <span class="ticker-price" id="live-price-btc">—</span>
+          </div>
+
+          <!-- Item Ethereum -->
+          <div class="ticker-item">
+            <img src="../assets/icons/icon-ethereum.png" alt="Ethereum" class="ticker-icon" />
+            <div class="ticker-name">
+              Ethereum
+              <span class="ticker-symbol">ETH / BRL</span>
+            </div>
+            <span class="ticker-price" id="live-price-eth">—</span>
+          </div>
+
+        </div>
+      </section>
+      <!-- Fim das cotações ao vivo -->
+
+
+      <!-- ══════════════════════════════════════════════════════════
+           SEÇÃO: TIPOS DE CRIPTOMOEDA
+           Aqui ficam os dois "tipos" que você mencionou.
+           id="crypto-tipos" identifica esta seção
+      ══════════════════════════════════════════════════════════ -->
+      <section id="crypto-tipos">
+        <!-- <section> agrupa conteúdo relacionado — aqui os tipos de cripto -->
+
+        <h2 class="section-title">Tipos</h2>
+        <!-- Título da seção, estilizado como label pequena no dashboard.css -->
+
+        <!-- GRADE DE TIPOS
+             Você pode usar "metrics-grid" (já estilizado com grid CSS)
+             ou criar uma nova classe aqui quando for estilizar -->
+        <div class="metrics-grid">
+          <!-- <div> é um container genérico (sem significado semântico)
+               class="metrics-grid" usa o grid de colunas do dashboard -->
+
+
+          <!-- ── TIPO 1: EXEMPLO — Moedas Principais ─────────────
+               Este é o esqueleto de um card.
+               Estrutura: card > cabeçalho + corpo + rodapé
+          ───────────────────────────────────────────────────── -->
+          <div class="crypto-card">
+            <!-- crypto-card é a classe do card estilizado no dashboard.css -->
+
+            <div class="card-header">
+              <!-- Topo do card: ícone + nome + badge de status -->
+
+              <div class="brand-info">
+                <!-- brand-info coloca ícone e texto lado a lado (flex row) -->
+
+                <div class="brand-icon"><img src="../assets/icons/icon-ethereum.png" alt="Ícone do tipo"></div>
+                <!-- Ícone visual do tipo — pode ser emoji ou SVG -->
+
+                <div class="brand-text">
+                  <!-- brand-text empilha título e subtítulo (flex column) -->
+
+                  <span class="card-title">Tipo 1</span>
+                  <!-- Substitua "Tipo 1" pelo nome real: ex: "Moedas Principais" -->
+
+                  <span class="card-subtitle">descrição curta</span>
+                  <!-- Texto secundário menor — ex: "Bitcoin, Ethereum" -->
+                </div>
+              </div>
+
+              <span class="badge">Label</span>
+              <!-- badge é a pílula colorida no canto. ex: "Alta" "Baixa" "+5%" -->
+            </div>
+            <!-- Fim do card-header -->
+
+            <div class="card-body">
+              <!-- Corpo do card: valor principal em destaque -->
+
+              <span class="currency-symbol">R$</span>
+              <!-- Símbolo da moeda — pode trocar por "BTC" ou "%" -->
+
+              <span class="main-balance">0,00</span>
+              <!-- Número grande em destaque — o valor principal do card -->
+            </div>
+            <!-- Fim do card-body -->
+
+            <div class="card-footer">
+              <!-- Rodapé do card: informação secundária -->
+
+              <span class="info-label">Rótulo</span>
+              <!-- Texto pequeno em maiúsculas — ex: "VARIAÇÃO (24H)" -->
+
+              <span class="info-value">Valor</span>
+              <!-- Valor dessa informação — ex: "+ R$ 320,00" -->
+            </div>
+            <!-- Fim do card-footer -->
+
+          </div>
+          <!-- Fim do crypto-card Tipo 1 -->
+
+
+          <!-- ── TIPO 2: Segundo card ────────────────────────────
+               Mesmo esqueleto — mude apenas os textos e ícone
+          ───────────────────────────────────────────────────── -->
+          <div class="crypto-card">
+
+            <div class="card-header">
+              <div class="brand-info">
+                <div class="brand-icon"><img src="../assets/icons/icon-bitcoin.png" alt="Ícone do tipo"></div>
+                <div class="brand-text">
+                  <span class="card-title">Bitcoin</span>
+                  <span class="card-subtitle">descrição curta</span>
+                </div>
+              </div>
+
+              <span class="badge">Label</span>
+            </div>
+
+            <div class="card-body">
+              <span class="currency-symbol">R$</span>
+              <span class="main-balance">0,00</span>
+            </div>
+
+            <div class="card-footer">
+              <span class="info-label">Rótulo</span>
+              <span class="info-value">Valor</span>
+            </div>
+
+          </div>
+          <!-- Fim do crypto-card Tipo 2 -->
+
+        </div>
+        <!-- Fim da metrics-grid -->
+
+      </section>
+      <!-- Fim da seção #crypto-tipos -->
+
+
+      <!-- ══════════════════════════════════════════════════════════
+           ESPAÇO RESERVADO
+           Adicione aqui novas seções quando for expandindo a página.
+           Exemplos: tabela de preços, gráfico, lista de transações.
+      ══════════════════════════════════════════════════════════ -->
+
+
+    </main>
+    <!-- Fim do conteúdo principal -->
+
+  </div>
+  <!-- Fim do dashboard-layout -->
+
+  <!-- Script carregado no fim do body para não bloquear a renderização da página -->
+  <!-- type="module" permite usar import/export entre arquivos JS sem precisar de build tools -->
+  <script type="module" src="../src/js/apicriptos/apicriptos.js"></script>
+</body>
+<!-- Fim do corpo da página -->
+
+</html>
+<!-- Fim do documento HTML -->

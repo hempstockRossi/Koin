@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(echo.)",
+      "Bash(touch \"/mnt/c/Users/maria/OneDrive/Documentos/GitHub/Koin/src/css/pages/criptomoedas.css\")"
+    ],
+    "additionalDirectories": [
+      "\\mnt\\c\\Users\\maria\\OneDrive\\Documentos\\GitHub\\Koin\\src\\css\\pages"
+    ]
+  }
+}

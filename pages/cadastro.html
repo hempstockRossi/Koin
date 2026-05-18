@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koin — Criar Conta</title>
+    <link rel="stylesheet" href="../src/css/main.css" />
+    <link rel="stylesheet" href="../src/css/pages/cadastro.css" />
+</head>
+<body class="login-page cadastro-page">
+
+    <div class="login-card register-card">
+        <div class="login-logo">Koin</div>
+
+        <form action="./dashboard.html" method="GET">
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex: Afonso Silva" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                </div>
+                <div class="form-group">
+                    <label for="celular">Celular</label>
+                    <input type="tel" id="celular" name="celular" placeholder="(00) 99999-0000" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirmar Senha</label>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirme sua senha" required>
+            </div>
+
+            <div class="form-terms">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms" class="label-inline">
+                    Declaro que li e aceito os <a href="#">Termos de Uso</a> e <a href="#">Políticas de Privacidade</a>.
+                </label>
+            </div>
+
+            <button type="submit" class="btn-primary">Criar Minha Conta</button>
+        </form>
+
+        <div class="form-footer-link">
+            Já possui uma conta? <a href="./login.html">Faça login aqui</a>
+        </div>
+    </div>
+
+</body>
+</html>

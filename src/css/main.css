@@ -23,4 +23,5 @@
 /* ── PAGE SPECIFIC ── */
 @import url('./pages/home.css');
 @import url('./pages/login.css');
+@import url('./pages/cadastro.css');
 @import url('./pages/dashboard.css');

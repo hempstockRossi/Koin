@@ -1,0 +1,388 @@
+/* ========================================================================== */
+/* Criptomoedas Page Styles                                                    */
+/* ========================================================================== */
+
+/* @import traz todos os estilos base do projeto (variáveis, reset, sidebar...)
+   Precisa estar SEMPRE na primeira linha — antes de qualquer outra regra       */
+@import url('../main.css');
+
+
+/* ==========================================================================
+   CONTEÚDO PRINCIPAL  →  #crypto-main
+   Tudo que está dentro do <main id="crypto-main"> é estilizado aqui.
+   O seletor "#crypto-main" garante que esses estilos não vazam para
+   outras páginas — só funcionam dentro deste id específico.
+   ========================================================================== */
+
+#crypto-main {
+  /* padding cria espaço interno — 40px em todos os lados */
+  padding: 40px;
+
+  /* display flex com direção coluna empilha os filhos verticalmente */
+  display: flex;
+  flex-direction: column;
+
+  /* gap é o espaço entre cada filho direto (header, sections...) */
+  gap: 40px;
+
+  /* overflow-y auto ativa a barra de scroll vertical quando necessário */
+  overflow-y: auto;
+}
+
+
+/* ── Cabeçalho do conteúdo ──────────────────────────────────────────────── */
+
+#crypto-main .content-header {
+  /* flex coloca título e ações lado a lado */
+  display: flex;
+  justify-content: space-between; /* empurra filhos para os extremos */
+  align-items: center;            /* centraliza verticalmente */
+}
+
+#crypto-main .user-welcome h1 {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--k-highlight); /* variável definida em variables.css */
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+
+#crypto-main .user-welcome p {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--k-shade-base);
+}
+
+
+/* ==========================================================================
+   COTAÇÕES AO VIVO  →  #crypto-live
+   ========================================================================== */
+
+#crypto-live {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Linha com título + indicador de status */
+.live-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Bolinha + texto de status */
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: var(--k-shade-base);
+  text-transform: lowercase;
+}
+
+/* Bolinha de status — muda de cor conforme data-status */
+#live-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--k-shade-base);
+  flex-shrink: 0;
+}
+
+#live-status-dot[data-status="online"] {
+  background: var(--k-green);
+  box-shadow: 0 0 6px var(--k-green);
+  animation: piscar-dot 2s ease-in-out infinite;
+}
+
+#live-status-dot[data-status="conectando"],
+#live-status-dot[data-status="atualizando"] {
+  background: #f0a500;
+}
+
+#live-status-dot[data-status="parcial"] {
+  background: #f0a500;
+  box-shadow: 0 0 6px #f0a500;
+}
+
+#live-status-dot[data-status="erro"] {
+  background: #ff6b6b;
+}
+
+@keyframes piscar-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* Grade de itens do ticker */
+.live-ticker {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Cada item: ícone + nome + preço */
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 220px;
+  background: rgba(11, 46, 28, 0.2);
+  border: 1px solid rgba(46, 204, 138, 0.12);
+  border-radius: 10px;
+  padding: 16px 20px;
+  transition: border-color 300ms ease;
+}
+
+.ticker-item:hover {
+  border-color: rgba(46, 204, 138, 0.3);
+}
+
+.ticker-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Nome da moeda + par (BTC / BRL) */
+.ticker-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--k-highlight);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ticker-symbol {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--k-shade-base);
+  letter-spacing: 0.5px;
+}
+
+/* Preço em destaque — atualizado pelo JS */
+.ticker-price {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--k-green);
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+/* Classe adicionada pelo JS por 600ms ao receber novo valor */
+.ticker-price.atualizado {
+  color: var(--k-aqua);
+}
+
+@media (max-width: 640px) {
+  .live-ticker {
+    flex-direction: column;
+  }
+}
+
+
+/* ==========================================================================
+   SEÇÃO DE TIPOS  →  #crypto-tipos
+   Contém o título da seção e a grade de cards.
+   ========================================================================== */
+
+#crypto-tipos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* espaço entre o título "Tipos" e a grade de cards */
+}
+
+/* Título da seção — label pequena em maiúsculas */
+#crypto-tipos .section-title {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: var(--k-tracking); /* espaçamento amplo entre letras */
+  text-transform: uppercase;
+  color: var(--k-teal);
+  opacity: 0.7;
+}
+
+/* Grade que distribui os cards lado a lado */
+#crypto-tipos .metrics-grid {
+  /* grid cria um sistema de colunas automático */
+  display: grid;
+
+  /* auto-fit preenche as colunas automaticamente conforme o espaço disponível
+     minmax(280px, 1fr) = mínimo 280px, máximo 1 fração do espaço restante    */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 20px; /* espaço entre os cards */
+}
+
+
+/* ==========================================================================
+   CARD  →  .crypto-card
+   Estrutura interna: card-header + card-body + card-footer
+   ========================================================================== */
+
+#crypto-tipos .crypto-card {
+  /* fundo semitransparente sobre o grid do body */
+  background: rgba(11, 46, 28, 0.2);
+
+  /* borda sutil — rgba permite controlar opacidade da cor */
+  border: 1px solid rgba(46, 204, 138, 0.12);
+
+  border-radius: 14px; /* arredondamento dos cantos */
+  padding: 24px;       /* espaço interno do card */
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* espaço entre header, body e footer do card */
+
+  /* transition anima as propriedades listadas quando mudam (ex: no hover) */
+  transition: border-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
+}
+
+/* Estado do card quando o mouse passa por cima */
+#crypto-tipos .crypto-card:hover {
+  border-color: rgba(46, 204, 138, 0.3); /* borda fica mais visível */
+  transform: translateY(-3px);           /* sobe 3px */
+  box-shadow: 0 10px 30px rgba(46, 204, 138, 0.06); /* sombra suave */
+}
+
+
+/* ── Topo do card: ícone + texto + badge ────────────────────────────────── */
+
+#crypto-tipos .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Ícone + bloco de texto lado a lado */
+#crypto-tipos .brand-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#crypto-tipos .brand-icon {
+  font-size: 20px;
+}
+
+/* Imagens dentro do ícone — font-size não afeta <img>, só texto/emoji */
+#crypto-tipos .brand-icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain; /* mantém proporção sem cortar */
+}
+
+/* Título e subtítulo empilhados */
+#crypto-tipos .brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#crypto-tipos .card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--k-highlight);
+  letter-spacing: 0.3px;
+}
+
+#crypto-tipos .card-subtitle {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--k-shade-base);
+  letter-spacing: 0.5px;
+}
+
+/* Pílula colorida no canto direito do card-header */
+#crypto-tipos .badge {
+  background: rgba(46, 204, 138, 0.1);
+  color: var(--k-green);
+  padding: 4px 10px;
+  border-radius: 20px; /* valor alto = formato de pílula */
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(46, 204, 138, 0.2);
+}
+
+
+/* ── Corpo do card: valor principal ─────────────────────────────────────── */
+
+#crypto-tipos .card-body {
+  display: flex;
+  /* baseline alinha pelo texto base — símbolo e número ficam na mesma linha */
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* "R$" ou "BTC" — símbolo menor à esquerda do número */
+#crypto-tipos .currency-symbol {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--k-shade-base);
+}
+
+/* Número grande em destaque */
+#crypto-tipos .main-balance {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--k-highlight);
+  letter-spacing: -0.5px;
+}
+
+
+/* ── Rodapé do card: informação secundária ──────────────────────────────── */
+
+#crypto-tipos .card-footer {
+  /* border-top cria uma linha divisória no topo do rodapé */
+  border-top: 1px solid rgba(46, 204, 138, 0.08);
+  padding-top: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Rótulo pequeno em maiúsculas — ex: "VARIAÇÃO (24H)" */
+#crypto-tipos .info-label {
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--k-shade-base);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Valor do rótulo — ex: "+ R$ 320,00" */
+#crypto-tipos .info-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--k-green);
+}
+
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   @media aplica estilos apenas quando a tela tem até X pixels de largura.
+   Pense assim: "se a tela for menor que X, aplique estas regras"
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  /* Em tablets, reduz o padding lateral do conteúdo principal */
+  #crypto-main {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Em celular, cada card ocupa a linha inteira (uma coluna só) */
+  #crypto-tipos .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

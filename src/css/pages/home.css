@@ -40,13 +40,74 @@
 .nav-link {
   color: var(--k-teal);
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+  position: relative;
   transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--k-green);
+  transition: width 0.2s ease;
 }
 
 .nav-link:hover {
   color: var(--k-aqua);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ── Nav actions ── */
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.btn-register {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--k-shade-base);
+  text-transform: lowercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  padding: 7px 12px;
+}
+
+.btn-register:hover {
+  color: var(--k-teal);
+}
+
+.btn-login {
+  display: inline-block;
+  padding: 7px 20px;
+  border: 1px solid var(--k-shade-base);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: var(--k-teal);
+  text-transform: lowercase;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+  border-color: var(--k-green);
+  color: var(--k-aqua);
+  background: rgba(46, 204, 138, 0.06);
+  box-shadow: 0 0 14px rgba(46, 204, 138, 0.12);
 }
 
 /* ── Hero Section ── */

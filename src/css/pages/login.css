@@ -109,6 +109,25 @@
   transform: translateY(-1px);
 }
 
+.form-footer-link {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--k-shade-base);
+  letter-spacing: 0.5px;
+}
+
+.form-footer-link a {
+  color: var(--k-teal);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.form-footer-link a:hover {
+  color: var(--k-aqua);
+}
+
 @media (max-width: 640px) {
   .login-card {
     padding: 24px;

@@ -6,3 +6,10 @@
 — #2ECC8A linhas de conexão e bordas
 — #3CB88A → #7FFFD4 topos dos cubos e texto
 — #AAFFDD destaque nos nós centrais
+
+Api criptp 
+
+https://coinext.com.br/api
+
+
+https://api.mercadobitcoin.net/api/v4/docs
